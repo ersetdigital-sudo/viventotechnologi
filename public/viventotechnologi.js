@@ -666,7 +666,6 @@ function PageHome(view) {
   const p = id => { const s = PPOB.find(x => x.id === id); return { s, href: Catalog.href(s), min: s.postpaid ? 0 : minPrice(s) }; };
   const g = id => GAMES.find(x => x.id === id);
   const games8 = ['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox', 'codm', 'magicchess'].map(g).filter(Boolean);
-  const best = Catalog.featured.map(f => { const svc = Catalog.service(f[0], f[1]), pr = svc && Catalog.product(svc, f[2]); return svc && pr ? { svc, pr, game: f[0] === 'game' } : null; }).filter(Boolean);
   const ml = g('mlbb');
   const tile = (cls, href, ico, name, sub) => `<a class="vb__t ${cls}" href="${href}"><span class="vb__ico">${ico}</span><span><b>${name}</b><small>${sub}</small></span></a>`;
   const cards = [
@@ -712,11 +711,6 @@ function PageHome(view) {
     </div>
   </section>
 
-  <section class="wrap vd" aria-labelledby="h-best"><div class="vd__h"><div><h2 id="h-best">Nominal yang sering dibeli</h2><p>Tekan kartunya, nominal langsung terpilih di halaman pesan.</p></div>
-    <div class="vd__arr"><button type="button" data-vd="-1" aria-label="Geser ke kiri">${ui('arrow', 18)}</button><button type="button" data-vd="1" aria-label="Geser ke kanan">${ui('arrow', 18)}</button></div></div>
-    <ul class="vd__rail" id="vd-rail">${best.map(({ svc, pr, game }) => `<li><a href="${Catalog.href(svc, pr.id)}"><span class="vd__top">${game ? `<img src="/games/${svc.id}.jpg" alt="" width="128" height="128" loading="lazy">` : `<i>${ppobIcon(svc.icon, 22)}</i>`}<small>${esc(svc.short || svc.name)}</small></span><b class="vd__n">${esc(pr.name)}</b><strong>${rp(pr.price)}</strong><span class="vd__go">Beli ${ui('arrow', 16)}</span></a></li>`).join('')}</ul>
-  </section>
-
   <section class="wrap vw" aria-labelledby="h-why"><div class="vw__h"><p class="vw__k">Kenapa Vivento</p><h2 id="h-why">Top up tanpa drama, dari pilih sampai bayar.</h2><p>Hal-hal kecil yang bikin transaksi kamu lebih tenang.</p></div>
     <div class="vw__bento">${(() => { const pl = PPOB.find(x => x.id === 'pulsa'), pr = pl.products.find(x => /20\.000/.test(x.name)) || pl.products[0]; return `
       <article class="vw__big"><h3>Harga final sejak awal.</h3><p>Nominal dan harga muncul sebelum kamu bayar. Yang tertulis, itu yang dibayar.</p>
@@ -750,8 +744,6 @@ function PageHome(view) {
   vsShow(games8[0].id);
   const tabs = $$('[data-tab]', view), items = $$('#vt-grid li', view);
   tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', x === b)); items.forEach(li => { li.hidden = b.dataset.tab !== 'semua' && li.dataset.grp !== b.dataset.tab; }); }));
-  const rail = $('#vd-rail', view);
-  $$('[data-vd]', view).forEach(b => b.addEventListener('click', () => rail.scrollBy({ left: +b.dataset.vd * rail.clientWidth * .8, behavior: 'smooth' })));
   return revealOnScroll(view);
 }
 
