@@ -1747,3 +1747,4 @@ header.top,.top,#top,.top .top__in{background:#0A2329!important;border-bottom:0!
 @media (prefers-reduced-motion:reduce){.vw__c{transition:none}}
 button.vx__btn{cursor:pointer;font-family:var(--display)}
 #cara{scroll-margin-top:calc(var(--top-h) + 8px)}
+.logo__mark{filter:drop-shadow(0 6px 12px rgba(14,90,54,.35))}

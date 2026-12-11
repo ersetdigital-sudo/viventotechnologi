@@ -216,7 +216,7 @@ function ui(name, size) {
 
 function logoMark(size) {
   const s = size || 36;
-  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="14" fill="#C8F25A"/><path d="M9.500 11h8.600l5.900 16.500V38h-.4z" fill="#0B2B2B"/><path d="M38.500 11h-8.600L24 27.500V38h.4z" fill="#1E7A45"/></svg>`;
+  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><defs><linearGradient id="vvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34B562"/><stop offset="1" stop-color="#0E5A36"/></linearGradient><linearGradient id="vvh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#vvg)"/><rect width="48" height="48" rx="14" fill="url(#vvh)"/><path d="M12 17.500 21.500 35 37 9" fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 19 37 9" fill="none" stroke="#C8F25A" stroke-width="6.500" stroke-linecap="round"/></svg>`;
 }
 
 function logoFull() {
