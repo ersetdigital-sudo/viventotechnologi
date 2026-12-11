@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin — Vivento Technologi</title>
+<link rel="icon" href="/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1A33;--acc:#1D6FE8;--on:#FFFFFF;--soft:#E6F0FF;--bg:#F4F7FB;--line:#DEE5EE;--muted:#5C6270}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,.num,.bname{font-family:'Urbanist',system-ui,sans-serif;letter-spacing:-.02em;margin:0}h1{font-size:30px;line-height:1.2}h2{font-size:19px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+input,select,button{font:inherit;color:inherit;min-height:44px;padding:8px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;max-width:100%}
+button{cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{box-shadow:3px 3px 0 var(--ink)}.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}.primary{background:var(--acc);color:var(--on)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hard{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink)}
+.login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr)}
+.lleft{background:var(--ink);color:#fff;border-top:6px solid var(--acc);padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.lleft .brand{display:flex;align-items:center;gap:12px}.lleft .brand img{width:50px;height:50px;border-radius:12px;background:#fff;padding:4px}.lleft .bname{font-size:20px;font-weight:800}.lleft small{display:block;opacity:.6;font-size:11px;font-weight:700;letter-spacing:.14em}
+.lleft h2{font-size:clamp(28px,3.4vw,42px);line-height:1.12;max-width:14ch}.lleft p{opacity:.75;max-width:46ch}.lleft ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-weight:700;font-size:14px}.lleft li{display:flex;gap:12px;align-items:center}
+.lmid{display:none}
+.lright{display:grid;place-items:center;padding:32px 18px}
+#login{width:100%;max-width:430px;padding:34px;display:grid;gap:14px}#login label{display:grid;gap:6px;font-weight:700;font-size:14px}#login input{width:100%;font-weight:500}
+.pw{display:flex;gap:8px}.pw input{flex:1;min-width:0}
+@media (min-width:900px){.login{grid-template-columns:44% minmax(0,1fr)}.lleft{padding:48px}.lmid{display:block}}
+.shell{display:grid;min-height:100vh;grid-template-columns:minmax(0,1fr);align-content:start}
+aside{background:#fff;border-bottom:2px solid var(--ink);display:flex;flex-direction:column;min-width:0}
+.sbrand{display:flex;align-items:center;gap:10px;padding:14px 16px}.sbrand img{width:44px;height:44px}.sbrand .bname{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.02em}.sbrand small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.14em}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px 14px 14px}
+nav span{display:none}
+nav button{border-color:transparent;background:none;justify-content:flex-start;white-space:nowrap;font-weight:600}
+nav button:hover{background:var(--soft)}
+nav button[aria-current=page]{background:var(--acc);color:var(--on);border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+#out{border:0;background:none;justify-content:flex-start;margin:0 14px 12px}
+main{padding:20px 16px 48px;min-width:0;display:grid;gap:22px;align-content:start}
+@media (min-width:900px){.shell{grid-template-columns:254px minmax(0,1fr);align-content:stretch}aside{border-bottom:0;border-right:2px solid var(--ink);position:sticky;top:0;height:100vh}
+.sbrand{flex-direction:column;text-align:center;padding:24px 14px;border-bottom:2px solid var(--ink)}.sbrand img{width:64px;height:64px}
+nav{flex-direction:column;overflow:auto;padding:12px 14px}nav span{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;padding:10px 12px 0}
+#out{margin:auto 0 0;padding:18px 28px;border-top:2px solid var(--ink);border-radius:0}main{padding:32px 38px}}
+.head{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.head .t{display:flex;gap:16px;align-items:center}.ico{width:56px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);display:grid;place-items:center}.ico .i{width:24px;height:24px}
+.head p{margin:0;color:var(--muted)}.tools{display:flex;flex-wrap:wrap;gap:10px}
+#msg{color:var(--ink);font-weight:700;margin:0}#msg:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (min-width:1100px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stats.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stat{padding:18px;min-width:0}.stat:first-child{background:var(--acc);color:var(--on)}
+.stat span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.stat .num{font-size:clamp(20px,2.4vw,28px);font-weight:800;margin:8px 0 4px;overflow-wrap:anywhere}.stat small{font-size:13px;opacity:.8}
+.todo{width:100%;padding:18px 20px;justify-content:space-between;text-align:left;white-space:normal}.todo small{display:block;color:var(--muted);font-weight:700;font-size:12px}
+.count{background:var(--ink);color:#fff;border-radius:99px;min-width:40px;height:40px;display:grid;place-items:center;padding:0 10px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}@media (min-width:1100px){.cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.card{padding:14px 20px;min-width:0}.card h2{margin:6px 0}.empty{text-align:center;color:var(--muted);padding:28px 0}
+.item{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 0;overflow-wrap:anywhere}
+.item+.item{border-top:1px solid var(--line)}.item>div:first-child{flex:1 1 220px;min-width:0}.item small{display:block;color:var(--muted)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ctl input[type=number]{width:140px}.ctl label{display:flex;gap:6px;align-items:center}
+input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--acc)}
+form.set{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:520px;padding:22px}form.set input{width:100%;min-width:0}form.set label{display:grid;gap:6px;font-weight:700}#qris{max-width:220px;border:1.5px solid var(--line);border-radius:12px}
+fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}fieldset:disabled input{background:var(--bg);opacity:.75;cursor:not-allowed}fieldset:disabled input[type=file],fieldset:disabled label:has(input[type=file]){display:none}
+/* lunak: garis tipis, bayangan halus (bukan brutalis) */
+.hard,#login{border:1px solid var(--line);box-shadow:0 6px 20px rgba(20,20,20,.06)}
+input,select,button{border:1px solid var(--line)}
+.btn,.btn:hover{box-shadow:0 2px 8px rgba(20,20,20,.08);transform:none}.btn:hover{filter:brightness(.97)}
+button.primary{border-color:transparent}
+nav button{border-color:transparent}nav button[aria-current=page]{border-color:transparent;box-shadow:none}
+aside{border-color:var(--line)!important}.sbrand,#out{border-color:var(--line)!important}
+.todo{border:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}@media (min-width:1100px){.pgrid{grid-template-columns:290px minmax(0,1fr)}}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 10px}
+.svcs{padding:14px}.svcs button{width:100%;justify-content:flex-start;gap:12px;text-align:left;border:1px solid transparent;background:none;padding:10px;margin-bottom:4px}
+.svcs button[aria-pressed=true]{border-color:var(--ink);background:var(--bg)}.svcs i{width:40px;height:40px;flex:none;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-style:normal;font-size:12px}
+.svcs button[aria-pressed=true] i{background:var(--ink);color:#fff}.svcs span{flex:1;min-width:0;line-height:1.3}.svcs b{display:block}.svcs small{color:var(--muted);font-weight:500}
+.svcs em{font-style:normal;font-size:12px;border-radius:99px;padding:1px 10px;background:#E7F6EF;color:#0F7A55}.svcs em.off{background:#F1F1F1;color:#666}
+.phead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:6px 0 14px}.phead small{color:var(--muted)}
+#addform{display:flex;flex-wrap:wrap;gap:10px;padding:0 0 16px}#addform input{flex:1 1 150px;min-width:0}
+.tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;padding:14px 0;border-top:1px solid var(--line)}
+.tr .nm{grid-column:1/-1;overflow-wrap:anywhere}.tr label,.tr .gain{display:grid;gap:4px;min-width:0}.tr input[type=number]{width:100%;min-width:0}.tr small{color:var(--muted);font-size:12px}
+.gain{font-weight:700;color:#0F7A55}.gain.neg{color:#B42318}.th{display:none}
+@media (min-width:760px){.th{display:grid}.tr{grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr)) minmax(0,.8fr) 56px;align-items:center}.tr .nm{grid-column:auto}.tr small{display:none}
+.th{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}}
+input[type=checkbox].sw{appearance:none;width:52px;height:30px;min-height:30px;border:0;border-radius:99px;background:#CFCFCF;position:relative;cursor:pointer;padding:0;justify-self:start}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}input[type=checkbox].sw:checked{background:var(--ink)}.sw:checked::after{left:26px}
+/* pengaturan: satu kolom, kotak sederhana */
+form.set{max-width:640px;padding:0;gap:16px}.box{padding:22px}.box h2{font-size:18px}.box>p{margin:2px 0 16px;color:var(--muted)}
+.qrbox{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.noqr,#qris{width:180px;max-width:100%;border-radius:14px;border:1px solid var(--line)}
+.noqr{aspect-ratio:1;display:grid;place-items:center;border-style:dashed;color:var(--muted);text-align:center}
+form.set label.up{flex:1 1 220px;min-width:0;display:grid;gap:4px;font-weight:700}.up small{font-weight:500;color:var(--muted)}
+form.set input[type=file]{padding:8px;font-weight:500}.bar{display:flex;justify-content:flex-end}.bar .btn{min-width:140px}
+@media (max-width:1099px){.stats.three .stat:last-child{grid-column:1/-1}}
+</style>
+
+<div class="login" id="loginwrap">
+  <div class="lleft">
+    <div class="brand"><img src="/icon.svg" alt=""><div><span class="bname">Vivento Technologi</span><small>ADMIN PANEL</small></div></div>
+    <div class="lmid"><h2>Operasional toko digital, dalam satu dashboard.</h2><p>Pantau transaksi, atur harga, dan pasang QRIS tanpa pindah aplikasi.</p>
+      <ul><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>Omzet dan transaksi bulanan</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Cek pembayaran dan ubah status</li><li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>Produk, harga, dan pembayaran</li></ul></div>
+    <small>viventotechnologi.com</small>
+  </div>
+  <div class="lright"><form id="login" class="hard">
+    <div><h2>Masuk ke dashboard</h2><small style="color:var(--muted)">Gunakan akun admin yang sudah terdaftar.</small></div>
+    <label>Email <input id="email" type="email" required autocomplete="username" placeholder="nama@viventotechnologi.com"></label>
+    <label for="pass">Password</label><div class="pw" style="margin-top:-8px"><input id="pass" type="password" required autocomplete="current-password" placeholder="Masukkan password"><button type="button" id="eye" aria-pressed="false">Lihat</button></div>
+    <button class="primary btn">Masuk</button>
+    <p id="lmsg" role="alert" style="color:#B42318;margin:0"></p>
+  </form></div>
+</div>
+
+<div class="shell" id="dash" hidden>
+  <aside>
+    <div class="sbrand"><img src="/icon.svg" alt=""><div><span class="bname">Vivento Technologi</span><small>ADMIN</small></div></div>
+    <nav aria-label="Menu admin">
+      <span>Utama</span><button data-tab="ringkasan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>Dashboard</button>
+      <span>Penjualan</span><button data-tab="pesanan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Transaksi</button><button data-tab="produk"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>Produk &amp; Harga</button>
+      <span>Pengaturan</span><button data-tab="pengaturan"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>Pembayaran &amp; Brand</button>
+    </nav>
+    <button id="out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Keluar</button>
+  </aside>
+  <main>
+    <div class="head"><div class="t"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></div><div><h1 id="title"></h1><p id="sub"></p></div></div>
+      <div class="tools"><input type="month" id="month" aria-label="Bulan"><button class="primary btn" id="reload">Muat ulang</button></div></div>
+    <p id="msg" role="status"></p>
+    <div id="view" style="display:grid;gap:22px;min-width:0"></div>
+  </main>
+</div>
+
+<script>
+const URL_ = 'https://kgntlpmmbmqycdkddydp.supabase.co', KEY = 'sb_publishable_V1SWwxxRw8exQKTY74zRKg_I6W7fTZ3';
+const STATUS = ['Menunggu Pembayaran', 'Diproses', 'Berhasil', 'Gagal', 'Dibatalkan'];
+const TITLES = { ringkasan: ['Dashboard', 'Ringkasan transaksi Vivento Technologi'], pesanan: ['Transaksi', 'Cek pembayaran dan ubah status'], produk: ['Produk & Harga', 'Harga di sini langsung dipakai toko'], pengaturan: ['Pembayaran & Brand', 'QRIS dan kontak yang tampil di toko'] };
+let editing = false, costs = {}, adding = false;
+const key = p => p.kind + '/' + p.service_id + '/' + p.pid;
+let month = new Date().toLocaleDateString('sv').slice(0, 7);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+let token = sessionStorage.getItem('vlg.admin'), tab = 'ringkasan', orders = [], products = [], settings = {}, fStatus = '', fSvc = '';
+
+async function call(path, opts = {}) {
+  const r = await fetch(URL_ + path, { ...opts, headers: { apikey: KEY, 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }), ...opts.headers } });
+  const text = await r.text(), d = text ? JSON.parse(text) : null;
+  if (r.status === 401 && token) logout();
+  if (!r.ok) throw new Error(d?.error_description || d?.msg || d?.message || 'Gagal.');
+  return d;
+}
+// an update blocked by RLS returns 200 with no rows, so require one row back
+async function patch(path, body) {
+  const rows = await call(path, { method: 'PATCH', body: JSON.stringify(body), headers: { Prefer: 'return=representation' } });
+  if (!rows.length) throw new Error('Tidak tersimpan. Coba masuk ulang.');
+}
+function logout() { token = null; sessionStorage.removeItem('vlg.admin'); $('#dash').hidden = true; $('#loginwrap').hidden = false; }
+async function load() {
+  try {
+    if (!await call('/rest/v1/rpc/vivento_is_admin', { method: 'POST', body: '{}' })) { logout(); $('#lmsg').textContent = 'Akun ini belum jadi admin.'; return; }
+    const [o, p, s, c] = await Promise.all([
+      call('/rest/v1/vivento_orders?select=*&order=created_at.desc&limit=1000'),
+      call('/rest/v1/vivento_products?select=*&order=service_name,price'),
+      call('/rest/v1/vivento_settings?select=*'),
+      call('/rest/v1/vivento_product_costs?select=*')]);
+    costs = Object.fromEntries(c.map(x => [key(x), x.cost]));
+    orders = o; products = p; settings = Object.fromEntries(s.map(x => [x.key, x.value]));
+    $('#loginwrap').hidden = true; $('#dash').hidden = false; $('#msg').textContent = ''; render();
+  } catch (e) { $('#msg').textContent = $('#lmsg').textContent = e.message; }
+}
+
+const orderRow = o => `<div class="item"><div><b>${esc(o.product_name)} · ${rp(o.total)}</b><small>${esc(o.id)} · ${new Date(o.created_at).toLocaleString('id-ID')}</small><small>${esc(o.service_name)} — ${o.targets.map(t => esc(t.label) + ': ' + esc(t.value)).join(', ')}</small></div>
+  <select data-order="${esc(o.id)}" aria-label="Status ${esc(o.id)}">${STATUS.map(x => `<option ${x === o.status ? 'selected' : ''}>${x}</option>`).join('')}</select></div>`;
+const list = (rows, empty) => `<div class="card hard">${rows.join('') || `<p>${empty}</p>`}</div>`;
+
+// once something is saved the form is read-only until Edit is pressed
+const locked = () => !editing && !!(settings.qris_url || settings.whatsapp || settings.email);
+function render() {
+  $('#title').textContent = TITLES[tab][0]; $('#sub').textContent = TITLES[tab][1];
+  $('#month').hidden = tab !== 'ringkasan'; $('#month').value = month;
+  document.querySelectorAll('[data-tab]').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.tab === tab && b.setAttribute('aria-current', 'page')));
+  const v = $('#view');
+  if (tab === 'ringkasan') {
+    const inMonth = orders.filter(o => new Date(o.created_at).toLocaleDateString('sv').startsWith(month)), ok = inMonth.filter(o => o.status === 'Berhasil'), wait = orders.filter(o => o.status === 'Diproses');
+    const sum = (l, k) => l.reduce((n, o) => n + o[k], 0), cancel = inMonth.filter(o => o.status === 'Dibatalkan').length;
+    const stats = l => l.map(x => `<div class="stat hard"><span>${x[0]}</span><div class="num">${x[1]}</div><small>${x[2]}</small></div>`).join('');
+    const top = Object.entries(ok.reduce((m, o) => (m[o.service_name] = (m[o.service_name] || 0) + 1, m), {})).sort((x, y) => y[1] - x[1]).slice(0, 5);
+    v.innerHTML = `<div class="stats three">${stats([['Omzet lunas', rp(sum(ok, 'total')), 'Dari transaksi sukses'], ['Transaksi sukses', ok.length, 'Bulan ini'], ['Menunggu bayar', inMonth.filter(o => o.status === 'Menunggu Pembayaran').length, 'Belum dibayar']])}</div>
+      <div class="stats three">${stats([['Total transaksi', inMonth.length, 'transaksi bulan ini'], ['Rata-rata / transaksi', rp(ok.length ? Math.round(sum(ok, 'total') / ok.length) : 0), 'nilai rata-rata'], ['Tingkat batal', (inMonth.length ? Math.round(cancel / inMonth.length * 100) : 0) + '%', 'dari transaksi bulan ini']])}</div>
+      <button class="todo hard" data-go="pesanan"><span>Transaksi perlu diproses<small>${wait.length} sudah bayar, menunggu dicek</small></span><span class="count">${wait.length}</span></button>
+      <div class="cols"><div class="card hard"><h2>Transaksi terbaru</h2>${orders.slice(0, 5).map(orderRow).join('') || '<p class="empty">Belum ada transaksi.</p>'}</div>
+      <div class="card hard"><h2>Layanan terlaris</h2>${top.map(t => `<div class="item"><div><b>${esc(t[0])}</b></div><b>${t[1]}×</b></div>`).join('') || '<p class="empty">Data muncul setelah ada transaksi sukses.</p>'}</div></div>`;
+  } else if (tab === 'pesanan') {
+    v.innerHTML = `<p><select id="fstatus" aria-label="Saring status"><option value="">Semua status</option>${STATUS.map(x => `<option ${x === fStatus ? 'selected' : ''}>${x}</option>`).join('')}</select></p>${list(orders.filter(o => !fStatus || o.status === fStatus).map(orderRow), 'Belum ada pesanan.')}`;
+  } else if (tab === 'produk') {
+    const svcs = [...new Map(products.map(p => [p.kind + '/' + p.service_id, p.service_name])).entries()];
+    if (!svcs.some(x => x[0] === fSvc)) fSvc = svcs[0]?.[0] || '';
+    const own = id => products.map((p, i) => [p, i]).filter(x => x[0].kind + '/' + x[0].service_id === id);
+    const rows = own(fSvc).sort((x, y) => x[0].price - y[0].price);
+    v.innerHTML = svcs.length ? `<div class="pgrid"><div class="card hard svcs"><p class="lbl">Layanan</p>${svcs.map(([id, name]) => { const l = own(id), on = l.some(x => x[0].active); return `<button type="button" data-svc="${esc(id)}" aria-pressed="${id === fSvc}"><i>${esc(name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase())}</i><span><b>${esc(name)}</b><small>${l.length} nominal</small></span><em class="${on ? '' : 'off'}">${on ? 'Aktif' : 'Mati'}</em></button>`; }).join('')}</div>
+      <div class="card hard ptable"><div class="phead"><div><h2>${esc(rows[0][0].service_name)}</h2><small>${rows.length} nominal. Isi modal supaya untung terhitung.</small></div><button type="button" class="primary btn" data-add>${adding ? 'Batal' : '+ Nominal'}</button></div>
+      ${adding ? '<form id="addform"><input id="nname" required maxlength="80" placeholder="Nama nominal" aria-label="Nama nominal"><input id="nprice" required type="number" min="1" step="1" placeholder="Harga jual" aria-label="Harga jual"><input id="ncost" type="number" min="1" step="1" placeholder="Modal (opsional)" aria-label="Modal"><button class="primary btn">Simpan</button></form>' : ''}
+      <div class="tr th" aria-hidden="true"><span>Nominal</span><span>Modal</span><span>Harga jual</span><span>Untung</span><span>Aktif</span></div>
+      ${rows.map(([p, i]) => { const c = costs[key(p)], gain = c ? p.price - c : null; return `<div class="tr"><b class="nm">${esc(p.name)}</b><label><small>Modal</small><input type="number" min="1" step="1" value="${c ?? ''}" placeholder="Isi" data-cost="${i}" aria-label="Modal ${esc(p.name)}"></label><label><small>Harga jual</small><input type="number" min="1" step="1" value="${p.price}" data-price="${i}" aria-label="Harga jual ${esc(p.name)}"></label><span class="gain ${gain < 0 ? 'neg' : ''}"><small>Untung</small>${gain === null ? '—' : rp(gain)}</span><input type="checkbox" role="switch" class="sw" data-active="${i}" ${p.active ? 'checked' : ''} aria-label="Aktif ${esc(p.name)}"></div>`; }).join('')}</div></div>` : '<div class="card hard"><p class="empty">Belum ada produk.</p></div>';
+  } else {
+    v.innerHTML = `<form class="set" id="set">
+      <section class="box hard"><h2>Pembayaran</h2><p>QRIS yang dipindai pembeli.</p>
+        <div class="qrbox">${settings.qris_url ? `<img id="qris" src="${esc(settings.qris_url)}" alt="QRIS yang tampil di toko">` : '<div class="noqr">Belum ada QRIS</div>'}
+        <label class="up" ${locked() ? 'hidden' : ''}>${settings.qris_url ? 'Ganti gambar' : 'Unggah gambar'}<small>PNG, JPG, atau WebP, maks. 2 MB</small><input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label></div></section>
+      <section class="box hard"><h2>Toko</h2><p>Kontak yang tampil di toko.</p>
+        <fieldset ${locked() ? 'disabled' : ''}><label>Nomor WhatsApp<input id="wa" inputmode="tel" value="${esc(settings.whatsapp)}" placeholder="08xxxxxxxxxx"></label>
+        <label>Email bantuan<input id="mail" type="email" value="${esc(settings.email)}" placeholder="halo@viventotechnologi.com"></label></fieldset></section>
+      <div class="bar">${locked() ? '<button type="button" class="primary btn" id="edit">Edit</button>' : '<button class="primary btn">Simpan</button>'}</div></form>`;
+  }
+}
+
+$('#view').onchange = async e => {
+  const t = e.target;
+  if (t.id === 'fstatus') { fStatus = t.value; return render(); }
+  if (t.id === 'fsvc') { fSvc = t.value; return render(); }
+  try {
+    if (t.dataset.order) {
+      await patch('/rest/v1/vivento_orders?id=eq.' + encodeURIComponent(t.dataset.order), { status: t.value, done_at: ['Berhasil', 'Gagal', 'Dibatalkan'].includes(t.value) ? new Date().toISOString() : null });
+    } else if (t.dataset.cost) {
+      const p = products[t.dataset.cost], n = Number(t.value);
+      if (t.value === '') await call(`/rest/v1/vivento_product_costs?kind=eq.${p.kind}&service_id=eq.${p.service_id}&pid=eq.${p.pid}`, { method: 'DELETE' });
+      else if (!(Number.isInteger(n) && n > 0)) throw new Error('Modal harus angka bulat di atas 0.');
+      else await call('/rest/v1/vivento_product_costs', { method: 'POST', body: JSON.stringify({ kind: p.kind, service_id: p.service_id, pid: p.pid, cost: n }), headers: { Prefer: 'resolution=merge-duplicates' } });
+    } else if (t.dataset.price || t.dataset.active) {
+      const p = products[t.dataset.price ?? t.dataset.active], body = t.dataset.price ? { price: Number(t.value) } : { active: t.checked };
+      if ('price' in body && !(Number.isInteger(body.price) && body.price > 0)) throw new Error('Harga harus angka bulat di atas 0.');
+      await patch(`/rest/v1/vivento_products?kind=eq.${p.kind}&service_id=eq.${p.service_id}&pid=eq.${p.pid}`, body);
+    } else return;
+    await load(); $('#msg').textContent = 'Tersimpan.';
+  } catch (x) { await load(); $('#msg').textContent = x.message; }
+};
+$('#view').onsubmit = async e => {
+  e.preventDefault();
+  if (e.target.id === 'addform') {
+    try {
+      const [kind, service_id] = fSvc.split('/'), price = Number($('#nprice').value), cost = Number($('#ncost').value), name = $('#nname').value.trim();
+      if (!name || !(Number.isInteger(price) && price > 0)) throw new Error('Isi nama dan harga jual (angka bulat).');
+      const row = { kind, service_id, pid: 'x' + Date.now().toString(36), service_name: products.find(p => p.kind === kind && p.service_id === service_id).service_name, name, price };
+      await call('/rest/v1/vivento_products', { method: 'POST', body: JSON.stringify(row) });
+      if (Number.isInteger(cost) && cost > 0) await call('/rest/v1/vivento_product_costs', { method: 'POST', body: JSON.stringify({ kind, service_id, pid: row.pid, cost }) });
+      adding = false; await load(); $('#msg').textContent = 'Nominal ditambahkan.';
+    } catch (x) { $('#msg').textContent = x.message; }
+    return;
+  }
+  try {
+    const file = $('#file').files[0], rows = [{ key: 'whatsapp', value: $('#wa').value.trim() }, { key: 'email', value: $('#mail').value.trim() }];
+    if (file) {
+      const name = 'qris-' + Date.now() + '.' + file.type.split('/')[1];
+      await call('/storage/v1/object/vivento/' + name, { method: 'POST', body: file, headers: { 'Content-Type': file.type } });
+      rows.push({ key: 'qris_url', value: URL_ + '/storage/v1/object/public/vivento/' + name });
+    }
+    await call('/rest/v1/vivento_settings', { method: 'POST', body: JSON.stringify(rows), headers: { Prefer: 'resolution=merge-duplicates' } });
+    editing = false; await load(); $('#msg').textContent = 'Pengaturan disimpan.';
+  } catch (x) { $('#msg').textContent = x.message; }
+};
+$('#login').onsubmit = async e => {
+  e.preventDefault(); token = null; $('#lmsg').textContent = '';
+  try {
+    token = (await call('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email: $('#email').value, password: $('#pass').value }) })).access_token;
+    sessionStorage.setItem('vlg.admin', token); $('#pass').value = ''; load();
+  } catch (x) { $('#lmsg').textContent = x.message; }
+};
+$('#month').onchange = e => { month = e.target.value || month; render(); };
+$('#eye').onclick = () => { const p = $('#pass'), show = p.type === 'password'; p.type = show ? 'text' : 'password'; $('#eye').textContent = show ? 'Tutup' : 'Lihat'; $('#eye').setAttribute('aria-pressed', show); };
+$('#view').onclick = e => { const sv = e.target.closest('[data-svc]'); if (sv) { fSvc = sv.dataset.svc; adding = false; return render(); } if (e.target.closest('[data-add]')) { adding = !adding; return render(); } if (e.target.id === 'edit') { e.preventDefault(); editing = true; $('#msg').textContent = ''; render(); return; } const g = e.target.closest('[data-go]'); if (g) { fStatus = 'Diproses'; tab = g.dataset.go; render(); } };
+document.querySelector('nav').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { editing = false; tab = b.dataset.tab; $('#msg').textContent = ''; render(); } };
+$('#reload').onclick = load; $('#out').onclick = logout;
+if (token) load();
+</script>
+</html>
