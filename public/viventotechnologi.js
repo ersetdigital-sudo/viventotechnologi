@@ -745,7 +745,7 @@ function PageHome(view) {
   $$('[data-goto]', view).forEach(b => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.goto); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }));
   const vsPanel = $('#vs-panel', view), vsBtns = $$('[data-game]', view);
   const vsShow = id => { const x = g(id); if (!x) return; vsBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.game === id));
-    vsPanel.innerHTML = `<div class="vs__art"><img src="/banner/${x.id}.webp" alt="" width="464" height="194"></div><div class="vs__info"><div class="vs__t"><div><small>${esc(x.cat || 'Game')} · ${esc(x.unit || 'Item game')}</small><h3>${esc(x.name)}</h3></div><span class="vs__from">mulai <b>${rp(minPrice(x))}</b></span></div><p>${esc(x.desc || '')} Isi ID akun, pilih nominal, bayar pakai QRIS.</p><ul class="vs__nom">${x.products.slice(0, 6).map(pr => `<li><a href="${Catalog.href(x, pr.id)}"><span>${esc(pr.name)}</span><b>${rp(pr.price)}</b></a></li>`).join('')}</ul><a class="vs__btn" href="${Catalog.href(x)}">Top up ${esc(x.name)} ${ui('arrow', 18)}</a></div>`; };
+    vsPanel.innerHTML = `<div class="vs__info"><div class="vs__t"><div><small>${esc(x.cat || 'Game')} · ${esc(x.unit || 'Item game')}</small><h3>${esc(x.name)}</h3></div><span class="vs__from">mulai <b>${rp(minPrice(x))}</b></span></div><p>${esc(x.desc || '')} Isi ID akun, pilih nominal, bayar pakai QRIS.</p><ul class="vs__nom">${x.products.slice(0, 6).map(pr => `<li><a href="${Catalog.href(x, pr.id)}"><span>${esc(pr.name)}</span><b>${rp(pr.price)}</b></a></li>`).join('')}</ul><a class="vs__btn" href="${Catalog.href(x)}">Top up ${esc(x.name)} ${ui('arrow', 18)}</a></div>`; };
   vsBtns.forEach(b => b.addEventListener('click', () => vsShow(b.dataset.game)));
   vsShow(games8[0].id);
   const tabs = $$('[data-tab]', view), items = $$('#vt-grid li', view);
@@ -1209,7 +1209,7 @@ function PageNotFound(view) {
     if (SITE.hours) c.push(`<li>${esc(SITE.hours)}</li>`);
     if (SITE.address) c.push(`<li>${esc(SITE.address)}</li>`);
     return `<div class="wrap"><div class="ft">
-      <div class="ft__a">${logoFull()}<p>Konter online untuk pulsa, listrik, saldo, dan voucher game.</p></div>
+      <div class="ft__a">${logoFull()}<p>Top up game, pulsa, kuota, token PLN, sampai tagihan bulanan di satu tempat. Harga tampil sebelum bayar, cukup scan satu QRIS.</p></div>
       <div><h3>Layanan</h3><ul>${PPOB.slice(0, 5).map(s => `<li><a href="${Catalog.href(s)}">${esc(s.short || s.name)}</a></li>`).join('')}<li><a href="/topup">Top Up Game</a></li></ul></div>
       <div><h3>Bantuan</h3><ul><li><a href="/pesanan">Cek Transaksi</a></li><li><a href="/bantuan">Pertanyaan Umum</a></li><li><a href="/bantuan/syarat">Syarat &amp; Ketentuan</a></li><li><a href="/bantuan/privasi">Kebijakan Privasi</a></li></ul></div>
       <div><h3>Kontak</h3><ul>${c.join('')}</ul></div></div>
