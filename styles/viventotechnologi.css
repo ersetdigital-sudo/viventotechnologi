@@ -1745,3 +1745,5 @@ header.top,.top,#top,.top .top__in{background:#0A2329!important;border-bottom:0!
 @media (max-width:1100px){.vw__bento{grid-template-columns:repeat(2,minmax(0,1fr))}.vw__big{grid-column:span 2;grid-row:auto}}
 @media (max-width:767px){.vw{padding-top:52px}.vw__h>p:last-child{font-size:15px}.vw__bento{grid-template-columns:1fr;gap:10px;grid-auto-rows:auto}.vw__big{grid-column:auto}.vw__bento article{padding:20px;border-radius:20px}.vw__bento h3{font-size:18px}.vw__big h3{font-size:26px}.vw__rcpt{margin-top:20px;padding:14px 16px}.vw__c i{width:42px;height:42px;margin-bottom:12px}}
 @media (prefers-reduced-motion:reduce){.vw__c{transition:none}}
+button.vx__btn{cursor:pointer;font-family:var(--display)}
+#cara{scroll-margin-top:calc(var(--top-h) + 8px)}

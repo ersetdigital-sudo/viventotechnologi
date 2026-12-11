@@ -680,7 +680,7 @@ function PageHome(view) {
         <p class="vx__badge"><i>${ui('check', 14)}</i>Top Up &amp; Tagihan Digital</p>
         <h1 id="h1">Semua Kebutuhan Digital, dalam <em>Satu Platform.</em></h1>
         <p class="vx__sub">Isi pulsa, paket data, token PLN, top up game, hingga pembayaran tagihan. Harga tampil sebelum bayar, tanpa biaya admin.</p>
-        <div class="vx__cta"><a class="vx__btn" href="/isi-ulang">Mulai Transaksi Sekarang ${ui('arrow', 20)}</a><a class="vx__btn vx__btn--ghost" href="#cara"><span class="vx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>Lihat Cara Kerja</a></div>
+        <div class="vx__cta"><a class="vx__btn" href="/isi-ulang">Mulai Transaksi Sekarang ${ui('arrow', 20)}</a><button type="button" class="vx__btn vx__btn--ghost" data-goto="cara"><span class="vx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>Lihat Cara Kerja</button></div>
         <ul class="vx__feat">
           <li><i>${ppobIcon('voucher', 26)}</i><span><b>Harga Jelas</b><small>Tampil sebelum bayar</small></span></li>
           <li><i>${ppobIcon('ewallet', 26)}</i><span><b>Bayar Pakai QRIS</b><small>E-wallet &amp; m-banking</small></span></li>
@@ -743,6 +743,7 @@ function PageHome(view) {
   vd.forEach((d, i) => d.addEventListener('click', () => vgo(i)));
   $$('[data-vx]', view).forEach(b => b.addEventListener('click', () => vgo(vcur() + +b.dataset.vx)));
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const tm = setInterval(() => { if (!vt.isConnected) return clearInterval(tm); if (!vt.closest('.vx__promo').matches(':hover') && !document.hidden) vgo(vcur() + 1); }, 5000); }
+  $$('[data-goto]', view).forEach(b => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.goto); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }));
   const tabs = $$('[data-tab]', view), items = $$('#vt-grid li', view);
   tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', x === b)); items.forEach(li => { li.hidden = b.dataset.tab !== 'semua' && li.dataset.grp !== b.dataset.tab; }); }));
   const rail = $('#vd-rail', view);
