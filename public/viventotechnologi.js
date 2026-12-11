@@ -668,9 +668,6 @@ function PageHome(view) {
   const games8 = ['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox', 'codm', 'magicchess'].map(g).filter(Boolean);
   const ml = g('mlbb');
   const tile = (cls, href, ico, name, sub) => `<a class="vb__t ${cls}" href="${href}"><span class="vb__ico">${ico}</span><span><b>${name}</b><small>${sub}</small></span></a>`;
-  const cards = [
-    ...PPOB.map(s => ({ grp: s.postpaid ? 'tagihan' : 'prabayar', href: Catalog.href(s), ico: ppobIcon(s.icon, 24), name: s.short || s.name, sub: s.postpaid ? 'Cek tagihan' : 'mulai ' + rp(minPrice(s)) })),
-    ...games8.map(x => ({ grp: 'game', href: Catalog.href(x), img: `/games/${x.id}.jpg`, name: x.name, sub: 'mulai ' + rp(minPrice(x)) }))];
   const steps = [['Pilih layanan', 'Cari game atau isi ulang yang mau dibeli, lalu pilih nominalnya.'], ['Isi tujuan', 'Masukkan nomor HP, nomor meter, atau ID akun game dengan teliti.'], ['Bayar pakai QRIS', 'Scan, tekan Saya Sudah Bayar, lalu simpan nomor invoice. Admin memproses setelah pembayaran dicek.']];
   view.innerHTML = `
   <section class="vx" aria-labelledby="h1"><div class="wrap">
@@ -699,9 +696,11 @@ function PageHome(view) {
     </div>
   </div></section>
 
-  <section class="wrap vt" aria-labelledby="h-cat"><div class="vt__h"><h2 id="h-cat">Mau isi apa hari ini?</h2>
-    <div class="vt__tabs" role="tablist" aria-label="Kategori">${[['semua', 'Semua'], ['game', 'Game'], ['prabayar', 'Pulsa & Prabayar'], ['tagihan', 'Tagihan']].map(([k, n], i) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${!i}">${n}</button>`).join('')}</div></div>
-    <ul class="vt__grid" id="vt-grid">${cards.map(c => `<li data-grp="${c.grp}"><a href="${c.href}"><span class="vt__ico">${c.img ? `<img src="${c.img}" alt="" width="128" height="128" loading="lazy">` : c.ico}</span><span class="vt__n"><b>${esc(c.name)}</b><small>${c.sub}</small></span></a></li>`).join('')}</ul>
+  <section class="wrap vt" aria-labelledby="h-cat"><div class="vt__h"><div><p class="vt__k">Isi ulang &amp; tagihan</p><h2 id="h-cat">Kebutuhan harian, beres dari satu halaman.</h2></div><a class="vt__all" href="/isi-ulang">Lihat semua layanan ${ui('arrow', 16)}</a></div>
+    <div class="vt__cols">${[['Prabayar', 'Langsung pilih nominal, harga tampil di depan.', PPOB.filter(s => !s.postpaid)], ['Tagihan bulanan', 'Masukkan nomor pelanggan, tagihan dicek dulu sebelum bayar.', PPOB.filter(s => s.postpaid)]].map(([n, d, list], i) => `
+      <div class="vt__col${i ? ' vt__col--bill' : ''}"><div class="vt__ch"><h3>${n}</h3><p>${d}</p></div>
+        <ul>${list.map(s => `<li><a href="${Catalog.href(s)}"><span class="vt__ico">${ppobIcon(s.icon, 22)}</span><span class="vt__n"><b>${esc(s.short || s.name)}</b><small>${esc(s.desc)}</small></span><em>${s.postpaid ? 'Cek tagihan' : 'mulai ' + rp(minPrice(s))}</em><i class="vt__go" aria-hidden="true">${ui('arrow', 16)}</i></a></li>`).join('')}</ul></div>`).join('')}
+    </div>
   </section>
 
   <section class="wrap vs" aria-labelledby="h-pop"><div class="vs__h"><div><p class="vs__k">Game paling dicari</p><h2 id="h-pop">Pilih game, harganya langsung kelihatan.</h2></div><a class="vs__all" href="/topup">Semua game ${ui('arrow', 16)}</a></div>
@@ -742,8 +741,6 @@ function PageHome(view) {
     vsPanel.innerHTML = `<div class="vs__info"><div class="vs__t"><div><small>${esc(x.cat || 'Game')} · ${esc(x.unit || 'Item game')}</small><h3>${esc(x.name)}</h3></div><span class="vs__from">mulai <b>${rp(minPrice(x))}</b></span></div><p>${esc(x.desc || '')} Isi ID akun, pilih nominal, bayar pakai QRIS.</p><ul class="vs__nom">${x.products.slice(0, 6).map(pr => `<li><a href="${Catalog.href(x, pr.id)}"><span>${esc(pr.name)}</span><b>${rp(pr.price)}</b></a></li>`).join('')}</ul><a class="vs__btn" href="${Catalog.href(x)}">Top up ${esc(x.name)} ${ui('arrow', 18)}</a></div>`; };
   vsBtns.forEach(b => b.addEventListener('click', () => vsShow(b.dataset.game)));
   vsShow(games8[0].id);
-  const tabs = $$('[data-tab]', view), items = $$('#vt-grid li', view);
-  tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', x === b)); items.forEach(li => { li.hidden = b.dataset.tab !== 'semua' && li.dataset.grp !== b.dataset.tab; }); }));
   return revealOnScroll(view);
 }
 
