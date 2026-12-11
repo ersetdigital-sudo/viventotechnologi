@@ -1748,3 +1748,42 @@ header.top,.top,#top,.top .top__in{background:#0A2329!important;border-bottom:0!
 button.vx__btn{cursor:pointer;font-family:var(--display)}
 #cara{scroll-margin-top:calc(var(--top-h) + 8px)}
 .logo__mark{filter:drop-shadow(0 6px 12px rgba(14,90,54,.35))}
+/* ===== Vivento: etalase game (redesign) ===== */
+.vs{margin-top:72px;padding:0!important;background:none!important}
+.vs__h{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.vs__k{margin:0 0 8px;font:700 13px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#1E7A45}
+.vs__h h2{margin:0;font-size:clamp(26px,2.800vw,38px);line-height:1.1;max-width:20ch}
+.vs__all{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;border:1px solid #0B2B2B;color:#0B2B2B;font:700 15px var(--display);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.vs__all:hover{background:#0B2B2B;color:#fff}
+.vs__box{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;padding:20px;border-radius:30px;background:linear-gradient(135deg,#0A2329 0%,#0E3A37 55%,#1D5A50 100%);box-shadow:0 30px 60px -36px rgba(6,24,26,.6)}
+.vs__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.vs__list button{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:1px solid transparent;border-radius:16px;background:none;color:#fff;text-align:left;cursor:pointer;font:inherit;transition:background .15s,border-color .15s}
+.vs__list button:hover{background:rgba(255,255,255,.06)}
+.vs__list button[aria-selected="true"]{background:rgba(200,242,90,.12);border-color:#C8F25A}
+.vs__list img{width:44px;height:44px;border-radius:12px;flex:none}
+.vs__list b{display:block;font:700 15.500px/1.2 var(--display)}
+.vs__list small{font-size:13px;color:#B5CBC5;font-weight:600}
+.vs__list button[aria-selected="true"] small{color:#C8F25A}
+.vs__panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.050fr);gap:24px;padding:22px;border-radius:22px;background:#fff;align-items:start}
+.vs__art img{display:block;width:100%;height:auto;aspect-ratio:464/194;object-fit:cover;border-radius:16px}
+.vs__info{display:flex;flex-direction:column;min-width:0}
+.vs__t{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.vs__t small{font:700 12.500px var(--display);letter-spacing:.08em;text-transform:uppercase;color:#1E7A45}
+.vs__t h3{margin:4px 0 0;font:800 clamp(24px,2.200vw,32px)/1.1 var(--display);color:#0B2B2B}
+.vs__from{flex:none;padding:8px 14px;border-radius:12px;background:#E3F3E6;font-size:13px;color:#17643B;white-space:nowrap}
+.vs__from b{font:800 16px var(--display)}
+.vs__info>p{margin:10px 0 0;color:#586B67;font-size:15px;line-height:1.55}
+.vs__nom{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vs__nom a{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:14px;border:1px solid #DAE6E1;background:#F6FAF8;color:#0B2B2B;text-decoration:none;transition:border-color .15s,transform .15s,background .15s}
+.vs__nom a:hover{border-color:#1E7A45;background:#fff;transform:translateY(-2px)}
+.vs__nom span{font-size:12.500px;color:#5D706C;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs__nom b{font:800 16px var(--display)}
+.vs__btn{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;margin-top:18px;padding:15px 24px;border-radius:14px;background:#C8F25A;color:#0B2B2B;font:800 16px var(--display);text-decoration:none;transition:transform .15s,background .15s}
+.vs__btn:hover{transform:translateY(-2px);background:#D6F77A}
+@media (max-width:1240px){.vs__panel{grid-template-columns:1fr}.vs__art{max-width:520px}}
+@media (max-width:900px){.vs__box{grid-template-columns:1fr;padding:14px;border-radius:24px}
+.vs__list{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:8px;padding-bottom:2px}.vs__list::-webkit-scrollbar{display:none}
+.vs__list li{flex:none}.vs__list button{padding:8px 14px 8px 8px;border-color:rgba(255,255,255,.14);border-radius:99px}.vs__list img{width:32px;height:32px;border-radius:50%}.vs__list small{display:none}.vs__list b{font-size:14px;white-space:nowrap}}
+@media (max-width:767px){.vs{margin-top:52px}.vs__h{flex-direction:column;align-items:flex-start;gap:12px}.vs__panel{padding:14px;gap:14px;border-radius:18px}.vs__nom{grid-template-columns:repeat(2,minmax(0,1fr))}.vs__btn{align-self:stretch;justify-content:center}.vs__t h3{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.vs__nom a,.vs__btn,.vs__list button{transition:none}}
+@media (min-width:901px){.vs__list{gap:2px}.vs__list button{padding:7px 10px}.vs__list img{width:38px;height:38px;border-radius:10px}.vs__list b{font-size:15px}.vs__list small{font-size:12.500px}.vs__panel{align-items:center;align-content:center}}

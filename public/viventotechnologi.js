@@ -705,13 +705,12 @@ function PageHome(view) {
     <ul class="vt__grid" id="vt-grid">${cards.map(c => `<li data-grp="${c.grp}"><a href="${c.href}"><span class="vt__ico">${c.img ? `<img src="${c.img}" alt="" width="128" height="128" loading="lazy">` : c.ico}</span><span class="vt__n"><b>${esc(c.name)}</b><small>${c.sub}</small></span></a></li>`).join('')}</ul>
   </section>
 
-  <section class="vs" aria-labelledby="h-pop"><div class="wrap vs__in">
-    <div class="vs__main"><p class="vs__k">Game paling dicari</p><h2 id="h-pop">Mobile Legends</h2><p class="vs__sub">Masukkan User ID dan Zone ID, pilih jumlah diamond, bayar pakai QRIS.</p>
-      <ul class="vs__nom">${ml.products.slice(0, 6).map(x => `<li><a href="${Catalog.href(ml, x.id)}"><span>${esc(x.name)}</span><b>${rp(x.price)}</b></a></li>`).join('')}</ul>
-      <a class="vs__btn" href="${Catalog.href(ml)}">Lihat semua nominal ${ui('arrow', 18)}</a></div>
-    <div class="vs__art"><img src="/banner/mlbb.webp" alt="" width="464" height="194" loading="lazy"></div>
-    <div class="vs__more"><h3>Game lain</h3><ul>${games8.slice(1).map(x => `<li><a href="${Catalog.href(x)}"><img src="/games/${x.id}.jpg" alt="" width="128" height="128" loading="lazy"><span><b>${esc(x.name)}</b><small>mulai ${rp(minPrice(x))}</small></span></a></li>`).join('')}</ul><a class="vs__all" href="/topup">Semua game ${ui('arrow', 16)}</a></div>
-  </div></section>
+  <section class="wrap vs" aria-labelledby="h-pop"><div class="vs__h"><div><p class="vs__k">Game paling dicari</p><h2 id="h-pop">Pilih game, harganya langsung kelihatan.</h2></div><a class="vs__all" href="/topup">Semua game ${ui('arrow', 16)}</a></div>
+    <div class="vs__box">
+      <ul class="vs__list" role="tablist" aria-label="Pilih game">${games8.map((x, i) => `<li><button type="button" role="tab" data-game="${x.id}" aria-selected="${!i}"><img src="/games/${x.id}.jpg" alt="" width="128" height="128" loading="lazy"><span><b>${esc(x.name)}</b><small>mulai ${rp(minPrice(x))}</small></span></button></li>`).join('')}</ul>
+      <div class="vs__panel" id="vs-panel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
 
   <section class="wrap vd" aria-labelledby="h-best"><div class="vd__h"><div><h2 id="h-best">Nominal yang sering dibeli</h2><p>Tekan kartunya, nominal langsung terpilih di halaman pesan.</p></div>
     <div class="vd__arr"><button type="button" data-vd="-1" aria-label="Geser ke kiri">${ui('arrow', 18)}</button><button type="button" data-vd="1" aria-label="Geser ke kanan">${ui('arrow', 18)}</button></div></div>
@@ -744,6 +743,11 @@ function PageHome(view) {
   $$('[data-vx]', view).forEach(b => b.addEventListener('click', () => vgo(vcur() + +b.dataset.vx)));
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const tm = setInterval(() => { if (!vt.isConnected) return clearInterval(tm); if (!vt.closest('.vx__promo').matches(':hover') && !document.hidden) vgo(vcur() + 1); }, 5000); }
   $$('[data-goto]', view).forEach(b => b.addEventListener('click', () => { const el = document.getElementById(b.dataset.goto); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }));
+  const vsPanel = $('#vs-panel', view), vsBtns = $$('[data-game]', view);
+  const vsShow = id => { const x = g(id); if (!x) return; vsBtns.forEach(b => b.setAttribute('aria-selected', b.dataset.game === id));
+    vsPanel.innerHTML = `<div class="vs__art"><img src="/banner/${x.id}.webp" alt="" width="464" height="194"></div><div class="vs__info"><div class="vs__t"><div><small>${esc(x.cat || 'Game')} · ${esc(x.unit || 'Item game')}</small><h3>${esc(x.name)}</h3></div><span class="vs__from">mulai <b>${rp(minPrice(x))}</b></span></div><p>${esc(x.desc || '')} Isi ID akun, pilih nominal, bayar pakai QRIS.</p><ul class="vs__nom">${x.products.slice(0, 6).map(pr => `<li><a href="${Catalog.href(x, pr.id)}"><span>${esc(pr.name)}</span><b>${rp(pr.price)}</b></a></li>`).join('')}</ul><a class="vs__btn" href="${Catalog.href(x)}">Top up ${esc(x.name)} ${ui('arrow', 18)}</a></div>`; };
+  vsBtns.forEach(b => b.addEventListener('click', () => vsShow(b.dataset.game)));
+  vsShow(games8[0].id);
   const tabs = $$('[data-tab]', view), items = $$('#vt-grid li', view);
   tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', x === b)); items.forEach(li => { li.hidden = b.dataset.tab !== 'semua' && li.dataset.grp !== b.dataset.tab; }); }));
   const rail = $('#vd-rail', view);
