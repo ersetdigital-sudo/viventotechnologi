@@ -216,7 +216,7 @@ function ui(name, size) {
 
 function logoMark(size) {
   const s = size || 36;
-  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="13" fill="#1D6FE8"/><path d="M13 14l11 20" fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round"/><path d="M24 34l11-20" fill="none" stroke="#3DDC97" stroke-width="6.500" stroke-linecap="round"/></svg>`;
+  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="13" fill="#4F5D2F"/><path d="M13 14l11 20" fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round"/><path d="M24 34l11-20" fill="none" stroke="#E0A82E" stroke-width="6.500" stroke-linecap="round"/></svg>`;
 }
 
 function logoFull() {
@@ -643,7 +643,7 @@ function glyphTile(svc) {
 
 /* Hero: loket konter (kolom kanan), stiker melayang. Datar, garis tebal. */
 function heroCards() {
-  const K = '#0B1A33', G = '#1D6FE8', A = '#0B1A33', Y = '#E6F0FF';
+  const K = '#1C1B17', G = '#4F5D2F', A = '#1C1B17', Y = '#ECEBDD';
   const tile = (x, y, fill, ink, small, name) => `<rect x="${x}" y="${y}" width="170" height="100" rx="20" fill="${fill}" stroke="${K}" stroke-width="5"/><text x="${x + 20}" y="${y + 40}" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="${ink}">${small}</text><text x="${x + 20}" y="${y + 74}" font-family="Urbanist,sans-serif" font-weight="800" font-size="25" fill="${ink}">${name}</text>`;
   const awn = Array.from({ length: 6 }, (_, i) => `<path d="M${64 + i * 72} 150a36 32 0 0 0 72 0Z" fill="${i % 2 ? Y : A}" stroke="${K}" stroke-width="5"/>`).join('');
   const sticker = (x, y, fill, d, glyph) => `<g transform="translate(${x} ${y})"><g class="kbob" style="animation-delay:${d}s"><circle r="40" fill="${fill}" stroke="${K}" stroke-width="5"/>${glyph}</g></g>`;
