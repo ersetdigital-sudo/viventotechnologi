@@ -216,7 +216,7 @@ function ui(name, size) {
 
 function logoMark(size) {
   const s = size || 36;
-  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="13" fill="#0B2B2B"/><path d="M10 12l14 25" fill="none" stroke="#7BD13A" stroke-width="7.500" stroke-linecap="round"/><path d="M24 37l14-25" fill="none" stroke="#C8F25A" stroke-width="7.500" stroke-linecap="round"/></svg>`;
+  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="14" fill="#C8F25A"/><path d="M9.500 11h8.600l5.900 16.500V38h-.4z" fill="#0B2B2B"/><path d="M38.500 11h-8.600L24 27.500V38h.4z" fill="#1E7A45"/></svg>`;
 }
 
 function logoFull() {
@@ -672,7 +672,6 @@ function PageHome(view) {
   const cards = [
     ...PPOB.map(s => ({ grp: s.postpaid ? 'tagihan' : 'prabayar', href: Catalog.href(s), ico: ppobIcon(s.icon, 24), name: s.short || s.name, sub: s.postpaid ? 'Cek tagihan' : 'mulai ' + rp(minPrice(s)) })),
     ...games8.map(x => ({ grp: 'game', href: Catalog.href(x), img: `/games/${x.id}.jpg`, name: x.name, sub: 'mulai ' + rp(minPrice(x)) }))];
-  const why = [['Harga dibuka di depan', 'Harga muncul sebelum kamu menekan bayar, tanpa biaya admin tambahan.', 'voucher'], ['Tanpa bikin akun', 'Cukup simpan nomor invoice untuk cek pesanan.', 'search'], ['Boleh batal sebelum bayar', 'Selama belum dibayar, pesanan bisa kamu batalkan sendiri.', 'pasca'], ['Waktu bayar 24 jam', 'Lewat dari itu, pesanan batal otomatis.', 'pln'], ['Satu QRIS untuk semua', 'Scan pakai e-wallet atau m-banking apa saja.', 'ewallet'], ['Ada halaman Bantuan', 'Jawaban umum dan kontak toko ada di sana.', 'inet']];
   const steps = [['Pilih layanan', 'Cari game atau isi ulang yang mau dibeli, lalu pilih nominalnya.'], ['Isi tujuan', 'Masukkan nomor HP, nomor meter, atau ID akun game dengan teliti.'], ['Bayar pakai QRIS', 'Scan, tekan Saya Sudah Bayar, lalu simpan nomor invoice. Admin memproses setelah pembayaran dicek.']];
   view.innerHTML = `
   <section class="vx" aria-labelledby="h1"><div class="wrap">
@@ -719,8 +718,15 @@ function PageHome(view) {
     <ul class="vd__rail" id="vd-rail">${best.map(({ svc, pr, game }) => `<li><a href="${Catalog.href(svc, pr.id)}"><span class="vd__top">${game ? `<img src="/games/${svc.id}.jpg" alt="" width="128" height="128" loading="lazy">` : `<i>${ppobIcon(svc.icon, 22)}</i>`}<small>${esc(svc.short || svc.name)}</small></span><b class="vd__n">${esc(pr.name)}</b><strong>${rp(pr.price)}</strong><span class="vd__go">Beli ${ui('arrow', 16)}</span></a></li>`).join('')}</ul>
   </section>
 
-  <section class="wrap vw" aria-labelledby="h-why"><h2 id="h-why">Belanja di Vivento, tanpa kejutan.</h2>
-    <ul class="vw__grid">${why.map(w => `<li><i>${w[2] === 'search' ? ui('search', 24) : ppobIcon(w[2], 24)}</i><h3>${w[0]}</h3><p>${w[1]}</p></li>`).join('')}</ul>
+  <section class="wrap vw" aria-labelledby="h-why"><div class="vw__h"><p class="vw__k">Kenapa Vivento</p><h2 id="h-why">Top up tanpa drama, dari pilih sampai bayar.</h2><p>Hal-hal kecil yang bikin transaksi kamu lebih tenang.</p></div>
+    <div class="vw__bento">${(() => { const pl = PPOB.find(x => x.id === 'pulsa'), pr = pl.products.find(x => /20\.000/.test(x.name)) || pl.products[0]; return `
+      <article class="vw__big"><h3>Harga final sejak awal.</h3><p>Nominal dan harga muncul sebelum kamu bayar. Yang tertulis, itu yang dibayar.</p>
+        <div class="vw__rcpt" aria-hidden="true"><div><span>${esc(pr.name)}</span><b>${rp(pr.price)}</b></div><div><span>Biaya admin</span><b class="vw__zero">Rp0</b></div><div class="vw__tot"><span>Total bayar</span><b>${rp(pr.price)}</b></div></div></article>`; })()}
+      <article class="vw__c"><i>${ppobIcon('ewallet', 24)}</i><h3>Satu QRIS, semua dompet.</h3><p>Scan pakai DANA, OVO, GoPay, ShopeePay, atau m-banking mana pun.</p></article>
+      <article class="vw__c"><i>${ui('search', 24)}</i><h3>Tanpa daftar, tanpa password.</h3><p>Simpan nomor invoice, cek status pesanan kapan saja.</p></article>
+      <article class="vw__c"><i>${ui('x', 24)}</i><h3>Berubah pikiran? Batalkan sendiri.</h3><p>Selama belum dibayar, pesanan bisa dibatalkan tanpa tanya-tanya.</p></article>
+      <article class="vw__c vw__c--lime"><i>${ui('clock', 24)}</i><h3>Santai, ada 24 jam untuk bayar.</h3><p>Lewat dari itu pesanan batal otomatis. Butuh bantuan? <a href="/bantuan">Buka halaman Bantuan</a>.</p></article>
+    </div>
   </section>
 
   <section class="vp" id="cara" aria-labelledby="h-how"><div class="wrap"><h2 id="h-how">Cara pesan, tiga langkah.</h2>
