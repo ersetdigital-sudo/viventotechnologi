@@ -216,7 +216,7 @@ function ui(name, size) {
 
 function logoMark(size) {
   const s = size || 36;
-  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="13" fill="#4F5D2F"/><path d="M13 14l11 20" fill="none" stroke="#fff" stroke-width="6.500" stroke-linecap="round"/><path d="M24 34l11-20" fill="none" stroke="#E0A82E" stroke-width="6.500" stroke-linecap="round"/></svg>`;
+  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="13" fill="#0B2B2B"/><path d="M10 12l14 25" fill="none" stroke="#7BD13A" stroke-width="7.500" stroke-linecap="round"/><path d="M24 37l14-25" fill="none" stroke="#C8F25A" stroke-width="7.500" stroke-linecap="round"/></svg>`;
 }
 
 function logoFull() {
@@ -643,7 +643,7 @@ function glyphTile(svc) {
 
 /* Hero: loket konter (kolom kanan), stiker melayang. Datar, garis tebal. */
 function heroCards() {
-  const K = '#1C1B17', G = '#4F5D2F', A = '#1C1B17', Y = '#ECEBDD';
+  const K = '#0B2B2B', G = '#1E7A45', A = '#0B2B2B', Y = '#E3F3E6';
   const tile = (x, y, fill, ink, small, name) => `<rect x="${x}" y="${y}" width="170" height="100" rx="20" fill="${fill}" stroke="${K}" stroke-width="5"/><text x="${x + 20}" y="${y + 40}" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="${ink}">${small}</text><text x="${x + 20}" y="${y + 74}" font-family="Urbanist,sans-serif" font-weight="800" font-size="25" fill="${ink}">${name}</text>`;
   const awn = Array.from({ length: 6 }, (_, i) => `<path d="M${64 + i * 72} 150a36 32 0 0 0 72 0Z" fill="${i % 2 ? Y : A}" stroke="${K}" stroke-width="5"/>`).join('');
   const sticker = (x, y, fill, d, glyph) => `<g transform="translate(${x} ${y})"><g class="kbob" style="animation-delay:${d}s"><circle r="40" fill="${fill}" stroke="${K}" stroke-width="5"/>${glyph}</g></g>`;
@@ -675,22 +675,29 @@ function PageHome(view) {
   const why = [['Harga dibuka di depan', 'Harga muncul sebelum kamu menekan bayar, tanpa biaya admin tambahan.', 'voucher'], ['Tanpa bikin akun', 'Cukup simpan nomor invoice untuk cek pesanan.', 'search'], ['Boleh batal sebelum bayar', 'Selama belum dibayar, pesanan bisa kamu batalkan sendiri.', 'pasca'], ['Waktu bayar 24 jam', 'Lewat dari itu, pesanan batal otomatis.', 'pln'], ['Satu QRIS untuk semua', 'Scan pakai e-wallet atau m-banking apa saja.', 'ewallet'], ['Ada halaman Bantuan', 'Jawaban umum dan kontak toko ada di sana.', 'inet']];
   const steps = [['Pilih layanan', 'Cari game atau isi ulang yang mau dibeli, lalu pilih nominalnya.'], ['Isi tujuan', 'Masukkan nomor HP, nomor meter, atau ID akun game dengan teliti.'], ['Bayar pakai QRIS', 'Scan, tekan Saya Sudah Bayar, lalu simpan nomor invoice. Admin memproses setelah pembayaran dicek.']];
   view.innerHTML = `
-  <section class="vh" aria-labelledby="h1"><div class="wrap vh__in">
-    <div class="vh__txt">
-      <p class="vh__k"><span></span>Top up &amp; tagihan digital</p>
-      <h1 id="h1">Semua isi ulang digital, <em>satu tempat.</em></h1>
-      <p class="vh__sub">Diamond game, pulsa, kuota, token PLN, sampai BPJS. Harga tampil sebelum bayar, tanpa biaya admin.</p>
-      <button type="button" class="vh__search" data-open-palette>${ui('search', 20)}<span>Cari game atau layanan…</span><kbd>Cari</kbd></button>
-      <p class="vh__quick"><span>Sering dicari:</span>${[['Mobile Legends', Catalog.href(ml)], ['Free Fire', Catalog.href(g('ff'))], ['Pulsa', p('pulsa').href], ['Token PLN', p('pln').href]].map(([n, h]) => `<a href="${h}">${n}</a>`).join('')}</p>
+  <section class="vx" aria-labelledby="h1"><div class="wrap">
+    <div class="vx__top">
+      <div class="vx__txt">
+        <p class="vx__badge"><i>${ui('check', 14)}</i>Top Up &amp; Tagihan Digital</p>
+        <h1 id="h1">Semua Kebutuhan Digital, dalam <em>Satu Platform.</em></h1>
+        <p class="vx__sub">Isi pulsa, paket data, token PLN, top up game, hingga pembayaran tagihan. Harga tampil sebelum bayar, tanpa biaya admin.</p>
+        <div class="vx__cta"><a class="vx__btn" href="/isi-ulang">Mulai Transaksi Sekarang ${ui('arrow', 20)}</a><a class="vx__btn vx__btn--ghost" href="#cara"><span class="vx__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>Lihat Cara Kerja</a></div>
+        <ul class="vx__feat">
+          <li><i>${ppobIcon('voucher', 26)}</i><span><b>Harga Jelas</b><small>Tampil sebelum bayar</small></span></li>
+          <li><i>${ppobIcon('ewallet', 26)}</i><span><b>Bayar Pakai QRIS</b><small>E-wallet &amp; m-banking</small></span></li>
+          <li><i>${ui('search', 26)}</i><span><b>Tanpa Bikin Akun</b><small>Cek pakai nomor invoice</small></span></li>
+        </ul>
+      </div>
+      <div class="vx__art"><img src="/hero/vv-art.webp" alt="Aplikasi Vivento di HP dengan menu Pulsa, Paket Data, Token PLN, Top Up Game, E-Wallet, dan Tagihan" width="1200" height="800"></div>
     </div>
-    <div class="vb" aria-label="Layanan pilihan">
-      <a class="vb__hero" href="${Catalog.href(ml)}"><img src="/banner/mlbb.webp" alt="" width="464" height="194"><span><small>Top up game</small><b>Mobile Legends</b><span class="vb__chips">${ml.products.slice(1, 4).map(x => `<i>${esc(x.name)} <strong>${rp(x.price)}</strong></i>`).join('')}</span></span></a>
-      ${tile('vb__t--pln', p('pln').href, ppobIcon('pln', 26), 'Token PLN', 'mulai ' + rp(p('pln').min))}
-      ${tile('', p('pulsa').href, ppobIcon('pulsa', 26), 'Pulsa', 'mulai ' + rp(p('pulsa').min))}
-      ${tile('', p('ewallet').href, ppobIcon('ewallet', 26), 'E-Wallet', 'mulai ' + rp(p('ewallet').min))}
-      <a class="vb__t vb__t--ff" href="${Catalog.href(g('ff'))}"><img src="/games/ff.jpg" alt="" width="128" height="128"><span><b>Free Fire</b><small>mulai ${rp(minPrice(g('ff')))}</small></span></a>
-      <div class="vb__qr"><span class="vb__qrc" aria-hidden="true">${Array.from({ length: 25 }, (_, i) => `<i${[0, 1, 2, 4, 5, 7, 9, 10, 11, 12, 14, 16, 18, 20, 21, 22, 24].includes(i) ? ' class="k"' : ''}></i>`).join('')}</span><span><b>Bayar pakai QRIS</b><small>Semua e-wallet &amp; m-banking</small></span></div>
-      <div class="vb__fee"><b>Rp0</b><small>biaya admin di semua layanan</small></div>
+    <div class="vx__card">
+      <div class="vx__promo">
+        <div class="vx__track" id="vx-track">${['mlbb', 'ff', 'pubg', 'genshin'].map(g).filter(Boolean).map((x, i) => `<a class="vx__slide" href="${Catalog.href(x)}"${i ? ' aria-hidden="true" tabindex="-1"' : ''}><span class="vx__pt"><small>Top Up Game</small><b>${esc(x.name)}</b><span>${esc(x.unit || 'Item game')} mulai ${rp(minPrice(x))}</span><i>Top Up Sekarang ${ui('arrow', 16)}</i></span><img src="/games/${x.id}.jpg" alt="" width="128" height="128" loading="lazy"></a>`).join('')}</div>
+        <div class="vx__nav"><span class="vx__dots" id="vx-dots">${[0, 1, 2, 3].map(i => `<button type="button" aria-label="Promo ${i + 1}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</span><button type="button" class="vx__arr" data-vx="-1" aria-label="Promo sebelumnya">${ui('arrow', 16)}</button><button type="button" class="vx__arr" data-vx="1" aria-label="Promo berikutnya">${ui('arrow', 16)}</button></div>
+      </div>
+      <div class="vx__fav"><div class="vx__fh"><h2>Layanan Favorit</h2><a href="/isi-ulang">Lihat Semua ${ui('arrow', 16)}</a></div>
+        <ul>${[['pulsa', 'Pulsa', p('pulsa').href], ['data', 'Paket Data', p('data').href], ['pln', 'Token PLN', p('pln').href], ['game', 'Top Up Game', '/topup'], ['ewallet', 'E-Wallet', p('ewallet').href], ['pasca', 'Tagihan', '/isi-ulang']].map(([ic, n, h]) => `<li><a href="${h}"><span>${ic === 'game' ? ui('game', 30) : ppobIcon(ic, 30)}</span>${n}</a></li>`).join('')}</ul>
+      </div>
     </div>
   </div></section>
 
@@ -716,13 +723,20 @@ function PageHome(view) {
     <ul class="vw__grid">${why.map(w => `<li><i>${w[2] === 'search' ? ui('search', 24) : ppobIcon(w[2], 24)}</i><h3>${w[0]}</h3><p>${w[1]}</p></li>`).join('')}</ul>
   </section>
 
-  <section class="vp" aria-labelledby="h-how"><div class="wrap"><h2 id="h-how">Cara pesan, tiga langkah.</h2>
+  <section class="vp" id="cara" aria-labelledby="h-how"><div class="wrap"><h2 id="h-how">Cara pesan, tiga langkah.</h2>
     <ol class="vp__list">${steps.map((s, i) => `<li><span class="vp__n" aria-hidden="true">0${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol></div></section>
 
   <section class="wrap vf" aria-labelledby="h-faq"><div class="vf__l"><h2 id="h-faq">Pertanyaan yang sering muncul</h2><p>Belum terjawab? Buka halaman Bantuan.</p><a class="vf__btn" href="/bantuan">Buka Bantuan ${ui('arrow', 16)}</a></div>
     <div class="faq vf__list">${FAQ.slice(0, 6).map(f => `<details><summary>${esc(f[0])}<span class="faq__pm" aria-hidden="true"></span></summary><p>${esc(f[1])}</p></details>`).join('')}</div></section>
 
   <section class="wrap vc"><div class="vc__in"><div><h2>Siap isi ulang sekarang?</h2><p>Pilih layanan, isi tujuan, scan QRIS.</p></div><div class="vc__btns"><a class="vc__b1" href="/isi-ulang">Isi ulang &amp; tagihan ${ui('arrow', 18)}</a><a class="vc__b2" href="/topup">Top up game</a></div></div></section>`;
+  const vt = $('#vx-track', view), vs = $$('.vx__slide', vt), vd = $$('#vx-dots button', view);
+  const vcur = () => Math.round(vt.scrollLeft / vt.clientWidth);
+  const vgo = i => vt.scrollTo({ left: ((i + vs.length) % vs.length) * vt.clientWidth, behavior: 'smooth' });
+  vt.addEventListener('scroll', () => { const c = vcur(); vd.forEach((d, i) => d.toggleAttribute('aria-current', i === c)); vs.forEach((s, i) => { s.toggleAttribute('aria-hidden', i !== c); s.tabIndex = i === c ? 0 : -1; }); }, { passive: true });
+  vd.forEach((d, i) => d.addEventListener('click', () => vgo(i)));
+  $$('[data-vx]', view).forEach(b => b.addEventListener('click', () => vgo(vcur() + +b.dataset.vx)));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const tm = setInterval(() => { if (!vt.isConnected) return clearInterval(tm); if (!vt.closest('.vx__promo').matches(':hover') && !document.hidden) vgo(vcur() + 1); }, 5000); }
   const tabs = $$('[data-tab]', view), items = $$('#vt-grid li', view);
   tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', x === b)); items.forEach(li => { li.hidden = b.dataset.tab !== 'semua' && li.dataset.grp !== b.dataset.tab; }); }));
   const rail = $('#vd-rail', view);
@@ -1173,7 +1187,7 @@ function PageNotFound(view) {
     <div class="top__in">${logoFull()}
     <nav class="top__links" aria-label="Navigasi utama">${LINKS.map(l => `<a href="${l[2]}" data-nav="${l[0]}">${l[1]}</a>`).join('')}</nav>
     <div class="top__r"><button type="button" class="top__find" data-open-palette aria-label="Cari layanan atau game (Ctrl+K)">${ui('search', 18)}<span>Cari</span><kbd>Ctrl K</kbd></button>
-      <a class="btn btn--accent btn--sm top__cta" href="/isi-ulang">Mulai Pesan</a>
+      <a class="btn btn--accent btn--sm top__cta" href="/isi-ulang">Mulai Transaksi ${ui('arrow', 16)}</a>
       <a class="btn btn--ghost btn--sm top__tx" href="/pesanan">Cek Transaksi</a>
       <details class="mnav"><summary aria-label="Menu"><i></i></summary><nav aria-label="Menu">${[...LINKS, ['help', 'Bantuan', '/bantuan']].map(l => `<a href="${l[2].replace('#', '')}" data-nav="${l[0]}">${l[1]}</a>`).join('')}</nav></details></div></div>`;
   function footer() {
